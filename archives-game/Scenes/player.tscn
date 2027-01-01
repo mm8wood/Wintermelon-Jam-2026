@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cn2a8wowsyiov"]
 
-[ext_resource type="Script" uid="uid://dawfp3wwxox72" path="res://player_control.gd" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://df4id7q8kdi5y" path="res://Scripts/player_control.gd" id="1_4flbx"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_bvu0x"]
 
@@ -24,4 +24,4 @@ mesh = SubResource("CylinderMesh_bvu0x")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1004019842]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8021331, 0)
 shape = SubResource("CylinderShape3D_s4do7")
-debug_color = Color(0.9477059, 3.1766297e-06, 0.5841507, 0.41960785)
+debug_color = Color(0.9490196, 0, 0.58431375, 1)

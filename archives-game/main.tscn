@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cumfsj3a1h53s"]
 
-[ext_resource type="PackedScene" uid="uid://cn2a8wowsyiov" path="res://player.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://cn2a8wowsyiov" path="res://Scenes/player.tscn" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://dcmtfrgwlmwkg" path="res://wikipedia_query_test.gd" id="2_0xm2m"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_s4do7"]
 
@@ -19,5 +20,25 @@ mesh = SubResource("BoxMesh_s4do7")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=2056858092]
 shape = SubResource("BoxShape3D_s4do7")
 
+[node name="StaticBody3D2" type="StaticBody3D" parent="." unique_id=1604133474]
+transform = Transform3D(1.2439728, 0, 0, 0, 0.9999995, 0, 0, 0, 6.447413, 4.0993714, 0.7561672, -0.12835693)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D2" unique_id=531216715]
+mesh = SubResource("BoxMesh_s4do7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D2" unique_id=1390536837]
+shape = SubResource("BoxShape3D_s4do7")
+
 [node name="player" parent="." unique_id=907372280 instance=ExtResource("1_ig7tw")]
-transform = Transform3D(0.99999994, 0, 0, 0, 0.9999999, 0, 0, 0, 1, -1.1923151, 0.4140463, 0.5192642)
+transform = Transform3D(0.99999994, 0, 0, 0, 0.9999999, 0, 0, 0, 1, -1.1923151, -0.5910175, 0.5192642)
+
+[node name="Label" type="Label" parent="." unique_id=1239091204]
+offset_left = 321.0
+offset_top = 176.0
+offset_right = 740.0
+offset_bottom = 612.0
+text = "beeeeeeeeeeeeeeeeeeen"
+script = ExtResource("2_0xm2m")
+wikipedia_title = "Texas"
+
+[node name="HTTPRequest" type="HTTPRequest" parent="Label" unique_id=192622581]
