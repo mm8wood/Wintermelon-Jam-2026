@@ -12,7 +12,6 @@ var gravity: float = 9.8
 
 var mouse_sensitivity = .001
 
-
 var is_rising: bool = false
 
 # -90 to 90
@@ -21,6 +20,7 @@ var cam_upper_clamp: float = 75.0
 
 @onready var pivot: Node3D = $Pivot
 @onready var cam: Camera3D = $Pivot/Camera
+@onready var cam_raycast: RayCast3D = $Pivot/Camera/CamRaycast
 
 @export var fade_in_duration: float = .5
 @export var start_rotation: Vector3
@@ -29,9 +29,7 @@ var cam_upper_clamp: float = 75.0
 #@export var dynamic_spawn: bool = true
 #@export var respawn_check_time: float = 2.0
 
-
 var is_jumping: bool = false
-
 var time_elapsed: float = 0.0
 
 @onready var is_mouse_showing: bool = !hide_mouse
@@ -44,9 +42,10 @@ func _ready() -> void:
 	if (hide_mouse):
 		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	rotation = Vector3.ZERO
+	
 	#MainUINode.fade_black(true, fade_in_duration)
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	#time_elapsed += delta
 	#cam.fov = GlobalNodes.fov_slider
 	#mouse_sensitivity = .9 * remap(GlobalNodes.sensitivity_slider,GlobalNodes.sens_min,GlobalNodes.sens_max,.001,.01)
@@ -65,6 +64,8 @@ func _process(delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("quit"):
 		get_tree().quit()
+	if event.is_action_pressed("interact"):
+		interact_raycast()
 	if (event is InputEventMouseMotion):
 		pivot.rotate_y(-event.relative.x * mouse_sensitivity)
 		cam.rotate_x(-event.relative.y * mouse_sensitivity)
@@ -74,8 +75,7 @@ func _physics_process(delta: float) -> void:
 	# add gravity
 	if velocity.y > -TERMINAL_VELOCITY:
 		velocity.y -= gravity * delta
-
-	# normal jump
+		# normal jump
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
 	
@@ -94,5 +94,8 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, SPEED * FRICTION_MULT)
 		velocity.z = move_toward(velocity.z, 0, SPEED * FRICTION_MULT)
 
-func _on_interactable_body_entered(body: Node3D) -> void:
-	pass # Replace with function body.
+func interact_raycast() -> void:
+	if (cam_raycast.is_colliding()):
+		var collider := cam_raycast.get_collider()
+		if (collider.get_parent() is RaycastInteractable):
+			print(collider.get_parent().name)
