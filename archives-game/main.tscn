@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://cn2a8wowsyiov" path="res://Scenes/player.tscn" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://dcmtfrgwlmwkg" path="res://wikipedia_query_test.gd" id="2_0xm2m"]
 [ext_resource type="Script" uid="uid://deto4xruhatnp" path="res://Scripts/file_cabinet.gd" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://btwm6osp67er7" path="res://Scenes/pause_menu.tscn" id="4_1bvp3"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0xm2m"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -419,6 +420,8 @@ shadow_mesh = SubResource("ArrayMesh_h6t26")
 
 [node name="Node3D" type="Node3D" unique_id=52397591]
 
+[node name="PauseMenu" parent="." unique_id=1236807205 instance=ExtResource("4_1bvp3")]
+
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=366163299]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
 shadow_enabled = true
@@ -492,3 +495,9 @@ mesh = SubResource("ArrayMesh_2pw1l")
 [node name="Draw_003" type="MeshInstance3D" parent="FileCabinet/Meshes" unique_id=1822137410]
 transform = Transform3D(51.7974, 0, 0, 0, -6.1747323e-06, 51.7974, 0, -51.7974, -6.1747323e-06, 0.097636476, 0.054751277, 0)
 mesh = SubResource("ArrayMesh_fxfwd")
+
+[node name="Control" type="Control" parent="." unique_id=113187266]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0

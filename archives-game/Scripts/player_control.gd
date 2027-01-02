@@ -2,7 +2,7 @@ extends CharacterBody3D
 
 class_name Player
 
-const SPEED = 6.0
+@export var speed  = 6.0
 const FRICTION_MULT = .25
 const JUMP_VELOCITY = 5
 const TERMINAL_VELOCITY = 100
@@ -38,8 +38,8 @@ var current_rayinteractable: RaycastInteractable
 
 
 func _ready() -> void:
-	#GlobalNodes.player = self
-	#print(GlobalNodes.player.name)
+	GlobalNodes.player = self
+	print(GlobalNodes.player.name)
 	if (hide_mouse):
 		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	rotation = Vector3.ZERO
@@ -48,8 +48,8 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	#time_elapsed += delta
-	#cam.fov = GlobalNodes.fov_slider
-	#mouse_sensitivity = .9 * remap(GlobalNodes.sensitivity_slider,GlobalNodes.sens_min,GlobalNodes.sens_max,.001,.01)
+	cam.fov = GlobalNodes.fov_slider
+	mouse_sensitivity = .9 * remap(GlobalNodes.sensitivity_slider,GlobalNodes.sens_min,GlobalNodes.sens_max,.001,.01)
 	move_and_slide()
 	#if (dynamic_spawn):
 		#if (time_elapsed >= respawn_check_time):
@@ -58,13 +58,14 @@ func _process(_delta: float) -> void:
 				#spawnpoint = self.position
 
 
-#func  _exit_tree() -> void:
-	#if GlobalNodes.player == self:
-		#GlobalNodes.player = null
-
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("quit"):
-		get_tree().quit()
+	if event.is_action_pressed("pause"):
+		if is_mouse_showing:
+			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+			is_mouse_showing = false
+		else:
+			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+			is_mouse_showing = true
 	if event.is_action_pressed("interact"):
 		interact_raycast()
 	if (event is InputEventMouseMotion):
@@ -89,11 +90,11 @@ func _physics_process(delta: float) -> void:
 	var direction := (pivot.transform.basis * Vector3(input.x, 0, input.y)).normalized()
 	
 	if direction:
-		velocity.x = direction.x * SPEED
-		velocity.z = direction.z * SPEED
+		velocity.x = direction.x * speed
+		velocity.z = direction.z * speed
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED * FRICTION_MULT)
-		velocity.z = move_toward(velocity.z, 0, SPEED * FRICTION_MULT)
+		velocity.x = move_toward(velocity.x, 0, speed * FRICTION_MULT)
+		velocity.z = move_toward(velocity.z, 0, speed * FRICTION_MULT)
 
 func interact_raycast() -> void:
 	if (cam_raycast.is_colliding()):
