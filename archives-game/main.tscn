@@ -421,6 +421,7 @@ shadow_mesh = SubResource("ArrayMesh_h6t26")
 [node name="Node3D" type="Node3D" unique_id=52397591]
 
 [node name="PauseMenu" parent="." unique_id=1236807205 instance=ExtResource("4_1bvp3")]
+visible = false
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=366163299]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
@@ -496,8 +497,4 @@ mesh = SubResource("ArrayMesh_2pw1l")
 transform = Transform3D(51.7974, 0, 0, 0, -6.1747323e-06, 51.7974, 0, -51.7974, -6.1747323e-06, 0.097636476, 0.054751277, 0)
 mesh = SubResource("ArrayMesh_fxfwd")
 
-[node name="Control" type="Control" parent="." unique_id=113187266]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=412108677]

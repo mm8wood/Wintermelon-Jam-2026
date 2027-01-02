@@ -59,15 +59,8 @@ func _process(_delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("pause"):
-		if is_mouse_showing:
-			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-			is_mouse_showing = false
-		else:
-			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-			is_mouse_showing = true
 	if event.is_action_pressed("interact"):
-		interact_raycast()
+		check_raycast()
 	if (event is InputEventMouseMotion):
 		pivot.rotate_y(-event.relative.x * mouse_sensitivity)
 		cam.rotate_x(-event.relative.y * mouse_sensitivity)
@@ -96,7 +89,7 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, speed * FRICTION_MULT)
 		velocity.z = move_toward(velocity.z, 0, speed * FRICTION_MULT)
 
-func interact_raycast() -> void:
+func check_raycast() -> void:
 	if (cam_raycast.is_colliding()):
 		var collider := cam_raycast.get_collider()
 		if (collider.has_method("RaycastInteract")):

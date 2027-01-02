@@ -4,3 +4,4 @@ extends RaycastInteractable
 func RaycastInteract():
 	super()
 	print("cabinet")
+	# show file system
