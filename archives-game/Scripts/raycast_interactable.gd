@@ -1,7 +1,8 @@
-extends Node3D
+extends CollisionObject3D
 
 class_name RaycastInteractable
 
-func Interact() -> void:
+func RaycastInteract() -> void:
+	print("baseInteract")
 	pass
 	

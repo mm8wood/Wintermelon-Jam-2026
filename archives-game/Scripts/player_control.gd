@@ -31,10 +31,11 @@ var cam_upper_clamp: float = 75.0
 
 var is_jumping: bool = false
 var time_elapsed: float = 0.0
+var current_rayinteractable: RaycastInteractable
 
 @onready var is_mouse_showing: bool = !hide_mouse
+@onready var spawnpoint: Vector3 = self.position
 
-@onready var spawnpoint: Vector3 = self.position 
 
 func _ready() -> void:
 	#GlobalNodes.player = self
@@ -97,5 +98,5 @@ func _physics_process(delta: float) -> void:
 func interact_raycast() -> void:
 	if (cam_raycast.is_colliding()):
 		var collider := cam_raycast.get_collider()
-		if (collider.get_parent() is RaycastInteractable):
-			print(collider.get_parent().name)
+		if (collider.has_method("RaycastInteract")):
+			collider.RaycastInteract()

@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cn2a8wowsyiov" path="res://Scenes/player.tscn" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://dcmtfrgwlmwkg" path="res://wikipedia_query_test.gd" id="2_0xm2m"]
-[ext_resource type="Script" uid="uid://codfgyl437uab" path="res://Scripts/raycast_interactable.gd" id="3_h2yge"]
+[ext_resource type="Script" uid="uid://deto4xruhatnp" path="res://Scripts/file_cabinet.gd" id="3_h2yge"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0xm2m"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -18,6 +18,15 @@ sky = SubResource("Sky_h2yge")
 [sub_resource type="BoxMesh" id="BoxMesh_s4do7"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_s4do7"]
+
+[sub_resource type="GDScript" id="GDScript_h2yge"]
+script/source = "extends RaycastInteractable
+
+# Called when the node enters the scene tree for the first time.
+func RaycastInteract():
+	super()
+	print(\"other\")
+"
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_bvu0x"]
 size = Vector3(0.7098999, 2.0378418, 0.66070557)
@@ -430,6 +439,7 @@ shape = SubResource("BoxShape3D_s4do7")
 
 [node name="StaticBody3D2" type="StaticBody3D" parent="." unique_id=1604133474]
 transform = Transform3D(1.2439728, 0, 0, 0, 0.9999995, 0, 0, 0, 6.447413, 4.0993714, 0.7561672, -0.12835693)
+script = SubResource("GDScript_h2yge")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D2" unique_id=531216715]
 mesh = SubResource("BoxMesh_s4do7")
@@ -452,35 +462,33 @@ wikipedia_title = "Texas"
 
 [node name="HTTPRequest" type="HTTPRequest" parent="Label" unique_id=192622581]
 
-[node name="FileCabinet" type="Node3D" parent="." unique_id=1776773989]
+[node name="FileCabinet" type="StaticBody3D" parent="." unique_id=159549890]
+transform = Transform3D(0.108590566, 0, -1.3556577, 0, 1.36, 0, 1.3556577, 0, 0.108590566, -1.2862592, 0.1955595, -2.2090502)
 script = ExtResource("3_h2yge")
 
-[node name="static body" type="StaticBody3D" parent="FileCabinet" unique_id=159549890]
-transform = Transform3D(0.108590566, 0, -1.3556577, 0, 1.36, 0, 1.3556577, 0, 0.108590566, -1.2862592, 0.1955595, -2.2090502)
-
-[node name="collider" type="CollisionShape3D" parent="FileCabinet/static body" unique_id=2143659623]
+[node name="collider" type="CollisionShape3D" parent="FileCabinet" unique_id=2143659623]
 transform = Transform3D(1.0000001, 0, -7.450581e-09, 0, 1.0000001, 0, 7.450581e-09, 0, 1.0000001, 0.047271848, 0.5189209, -0.0060119033)
 shape = SubResource("BoxShape3D_bvu0x")
 
-[node name="Meshes" type="Node3D" parent="FileCabinet/static body" unique_id=485002567]
+[node name="Meshes" type="Node3D" parent="FileCabinet" unique_id=485002567]
 transform = Transform3D(1.0000001, 0, -7.450581e-09, 0, 1.0000001, 0, 7.450581e-09, 0, 1.0000001, 0, 0, 0)
 
-[node name="Main_" type="MeshInstance3D" parent="FileCabinet/static body/Meshes" unique_id=1421568662]
+[node name="Main_" type="MeshInstance3D" parent="FileCabinet/Meshes" unique_id=1421568662]
 transform = Transform3D(51.7974, 0, 0, 0, -6.1747323e-06, 51.7974, 0, -51.7974, -6.1747323e-06, 0.041667633, 0.5917157, 0)
 mesh = SubResource("ArrayMesh_frlg6")
 
-[node name="Draw" type="MeshInstance3D" parent="FileCabinet/static body/Meshes" unique_id=1542088798]
+[node name="Draw" type="MeshInstance3D" parent="FileCabinet/Meshes" unique_id=1542088798]
 transform = Transform3D(51.7974, 0, 0, 0, -6.1747323e-06, 51.7974, 0, -51.7974, -6.1747323e-06, 0.097636476, 1.1652434, 0)
 mesh = SubResource("ArrayMesh_xkwgf")
 
-[node name="Draw_001" type="MeshInstance3D" parent="FileCabinet/static body/Meshes" unique_id=1614313843]
+[node name="Draw_001" type="MeshInstance3D" parent="FileCabinet/Meshes" unique_id=1614313843]
 transform = Transform3D(51.7974, 0, 0, 0, -6.1747323e-06, 51.7974, 0, -51.7974, -6.1747323e-06, 0.097636476, 0.79449546, 0)
 mesh = SubResource("ArrayMesh_g5mf4")
 
-[node name="Draw_002" type="MeshInstance3D" parent="FileCabinet/static body/Meshes" unique_id=81508971]
+[node name="Draw_002" type="MeshInstance3D" parent="FileCabinet/Meshes" unique_id=81508971]
 transform = Transform3D(51.7974, 0, 0, 0, -6.1747323e-06, 51.7974, 0, -51.7974, -6.1747323e-06, 0.097636476, 0.42549914, 0)
 mesh = SubResource("ArrayMesh_2pw1l")
 
-[node name="Draw_003" type="MeshInstance3D" parent="FileCabinet/static body/Meshes" unique_id=1822137410]
+[node name="Draw_003" type="MeshInstance3D" parent="FileCabinet/Meshes" unique_id=1822137410]
 transform = Transform3D(51.7974, 0, 0, 0, -6.1747323e-06, 51.7974, 0, -51.7974, -6.1747323e-06, 0.097636476, 0.054751277, 0)
 mesh = SubResource("ArrayMesh_fxfwd")
