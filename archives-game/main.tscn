@@ -2,8 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://cn2a8wowsyiov" path="res://Scenes/player.tscn" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://dcmtfrgwlmwkg" path="res://wikipedia_query_test.gd" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://bbxdyxe8hatsf" path="res://Models (Unused)/real-desk.glb" id="2_lquwl"]
 [ext_resource type="Script" uid="uid://deto4xruhatnp" path="res://Scripts/file_cabinet.gd" id="3_h2yge"]
 [ext_resource type="PackedScene" uid="uid://btwm6osp67er7" path="res://Scenes/pause_menu.tscn" id="4_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://bjr5g4x0p0fow" path="res://textures/texture_13.png" id="6_7mycd"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0xm2m"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -15,19 +17,6 @@ sky_material = SubResource("ProceduralSkyMaterial_0xm2m")
 [sub_resource type="Environment" id="Environment_1bvp3"]
 background_mode = 2
 sky = SubResource("Sky_h2yge")
-
-[sub_resource type="BoxMesh" id="BoxMesh_s4do7"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_s4do7"]
-
-[sub_resource type="GDScript" id="GDScript_h2yge"]
-script/source = "extends RaycastInteractable
-
-# Called when the node enters the scene tree for the first time.
-func RaycastInteract():
-	super()
-	print(\"other\")
-"
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_bvu0x"]
 size = Vector3(0.7098999, 2.0378418, 0.66070557)
@@ -418,6 +407,13 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_h6t26")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l7hsu"]
+albedo_texture = ExtResource("6_7mycd")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_offset = Vector3(0.25, 0.25, 0.25)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
 [node name="Node3D" type="Node3D" unique_id=52397591]
 
 [node name="PauseMenu" parent="." unique_id=1236807205 instance=ExtResource("4_1bvp3")]
@@ -431,27 +427,8 @@ environment = SubResource("Environment_1bvp3")
 
 [node name="ben" type="Node3D" parent="." unique_id=1217919574]
 
-[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1568248982]
-transform = Transform3D(14.7948265, 0, 0, 0, 0.9999995, 0, 0, 0, 13.466919, 0, -0.33841062, 0)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1631807946]
-mesh = SubResource("BoxMesh_s4do7")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=2056858092]
-shape = SubResource("BoxShape3D_s4do7")
-
-[node name="StaticBody3D2" type="StaticBody3D" parent="." unique_id=1604133474]
-transform = Transform3D(1.2439728, 0, 0, 0, 0.9999995, 0, 0, 0, 6.447413, 4.0993714, 0.7561672, -0.12835693)
-script = SubResource("GDScript_h2yge")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D2" unique_id=531216715]
-mesh = SubResource("BoxMesh_s4do7")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D2" unique_id=1390536837]
-shape = SubResource("BoxShape3D_s4do7")
-
 [node name="player" parent="." unique_id=907372280 instance=ExtResource("1_ig7tw")]
-transform = Transform3D(0.99999994, 0, 0, 0, 0.9999999, 0, 0, 0, 1, -1.1923151, -0.5910175, 0.5192642)
+transform = Transform3D(0.99999994, 0, 0, 0, 0.9999999, 0, 0, 0, 1, 0.8076849, -0.30213284, 1.5192642)
 
 [node name="Label" type="Label" parent="." unique_id=1239091204]
 visible = false
@@ -466,7 +443,7 @@ wikipedia_title = "Texas"
 [node name="HTTPRequest" type="HTTPRequest" parent="Label" unique_id=192622581]
 
 [node name="FileCabinet" type="StaticBody3D" parent="." unique_id=159549890]
-transform = Transform3D(0.108590566, 0, -1.3556577, 0, 1.36, 0, 1.3556577, 0, 0.108590566, -1.2862592, 0.1955595, -2.2090502)
+transform = Transform3D(0.108590566, 0, -1.3556577, 0, 1.36, 0, 1.3556577, 0, 0.108590566, 0.7137408, 0.1955595, -2.2090502)
 script = ExtResource("3_h2yge")
 
 [node name="collider" type="CollisionShape3D" parent="FileCabinet" unique_id=2143659623]
@@ -477,27 +454,51 @@ shape = SubResource("BoxShape3D_bvu0x")
 transform = Transform3D(1.0000001, 0, -7.450581e-09, 0, 1.0000001, 0, 7.450581e-09, 0, 1.0000001, 0, 0, 0)
 
 [node name="Main_" type="MeshInstance3D" parent="FileCabinet/Meshes" unique_id=1421568662]
-transform = Transform3D(51.7974, 0, 0, 0, -6.1747323e-06, 51.7974, 0, -51.7974, -6.1747323e-06, 0.041667633, 0.5917157, 0)
+transform = Transform3D(51.7974, -4.7683716e-07, -1.7053026e-13, 0, -6.174734e-06, 51.797417, -4.7683716e-07, -51.7974, -6.1747323e-06, 0.04166758, 0.83282936, 0)
 mesh = SubResource("ArrayMesh_frlg6")
 
 [node name="Draw" type="MeshInstance3D" parent="FileCabinet/Meshes" unique_id=1542088798]
-transform = Transform3D(51.7974, 0, 0, 0, -6.1747323e-06, 51.7974, 0, -51.7974, -6.1747323e-06, 0.097636476, 1.1652434, 0)
+transform = Transform3D(51.7974, -4.7683716e-07, -2.2737368e-13, 0, -6.1747346e-06, 51.797424, -4.7683716e-07, -51.7974, -6.1747323e-06, 0.09763622, 1.406298, 0)
 mesh = SubResource("ArrayMesh_xkwgf")
 
 [node name="Draw_001" type="MeshInstance3D" parent="FileCabinet/Meshes" unique_id=1614313843]
-transform = Transform3D(51.7974, 0, 0, 0, -6.1747323e-06, 51.7974, 0, -51.7974, -6.1747323e-06, 0.097636476, 0.79449546, 0)
+transform = Transform3D(51.7974, -4.7683716e-07, -1.1368684e-13, 0, -6.1747332e-06, 51.797413, -4.7683716e-07, -51.7974, -6.1747323e-06, 0.09763622, 1.0355495, 0)
 mesh = SubResource("ArrayMesh_g5mf4")
 
 [node name="Draw_002" type="MeshInstance3D" parent="FileCabinet/Meshes" unique_id=81508971]
-transform = Transform3D(51.7974, 0, 0, 0, -6.1747323e-06, 51.7974, 0, -51.7974, -6.1747323e-06, 0.097636476, 0.42549914, 0)
+transform = Transform3D(51.7974, -4.7683716e-07, -1.1368684e-13, 0, -6.1747332e-06, 51.797413, -4.7683716e-07, -51.7974, -6.1747323e-06, 0.09763622, 0.6665531, 0)
 mesh = SubResource("ArrayMesh_2pw1l")
 
 [node name="Draw_003" type="MeshInstance3D" parent="FileCabinet/Meshes" unique_id=1822137410]
-transform = Transform3D(51.7974, 0, 0, 0, -6.1747323e-06, 51.7974, 0, -51.7974, -6.1747323e-06, 0.097636476, 0.054751277, 0)
+transform = Transform3D(51.7974, -4.7683716e-07, -2.2737368e-13, 0, -6.1747346e-06, 51.797424, -4.7683716e-07, -51.7974, -6.1747323e-06, 0.09763622, 0.29580534, 0)
 mesh = SubResource("ArrayMesh_fxfwd")
+
+[node name="real-desk" parent="." unique_id=1076772084 instance=ExtResource("2_lquwl")]
+transform = Transform3D(-5.884993e-08, 0, 1.4498932, 0, 1.3099993, 0, -1.2254899, 0, -5.7688467e-08, 3.6080341, 0.4875211, 1.1665204)
 
 [node name="Control" type="Control" parent="." unique_id=113187266]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=1943143527]
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1658825263]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 1.4815979)
+use_collision = true
+size = Vector3(20, 1, 12)
+material = SubResource("StandardMaterial3D_l7hsu")
+
+[node name="CSGBox3D(Reference)" type="CSGBox3D" parent="CSGCombiner3D" unique_id=203651385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 3, -4.018402)
+use_collision = true
+size = Vector3(20, 5, 1)
+material = SubResource("StandardMaterial3D_l7hsu")
+
+[node name="CSGBox3D(Reference)2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=843837536]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 3, 6.981598)
+use_collision = true
+size = Vector3(20, 5, 1)
+material = SubResource("StandardMaterial3D_l7hsu")
